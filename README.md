@@ -6,6 +6,12 @@ A demo incident-response app where an agent can propose a mitigation, but the se
 
 The incident and action are synthetic. No production system is connected.
 
+## Can we close the incident?
+
+[Take the incident challenge](https://runbook-relay.andreasnissen.dev/challenge). What happens when the server applies a change but the reply gets lost? Predict the result, then inspect the recorded fields. Try a partial failure and a health check next.
+
+The challenge reads [three recorded local SQLite tests](evals/control-plane/README.md) (C08–C10). It leaves the simulator untouched. To approve and execute a synthetic change yourself, use the guided demo below.
+
 ## Try it without setup
 
 1. Open the demo and select **Start guided demo**.

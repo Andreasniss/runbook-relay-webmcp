@@ -1,0 +1,44 @@
+.incident-challenge main { width: min(840px, 92%); margin: 0 auto; padding: clamp(24px, 5vh, 60px) 0; }
+.incident-challenge h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 650; letter-spacing: -.04em; line-height: 1.12; }
+.incident-challenge h2 { margin: 20px 0 15px; font-size: clamp(20px, 3vw, 25px); font-weight: 600; line-height: 1.25; }
+.incident-challenge p { margin: 14px 0; color: #c1d0c8; line-height: 1.55; }
+.incident-challenge main > p { max-width: 72ch; }
+.incident-challenge main a, .incident-challenge .back-link { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+.incident-challenge .back-link, .case-actions a, .case-answer, .case-actions button { display: inline-flex; align-items: center; gap: 7px; }
+.incident-challenge .back-link, .case-actions a { font-size: 14px; }
+.incident-challenge :is(button, a, summary) { scroll-margin-block: 84px 18px; }
+.incident-challenge :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.incident-challenge button { cursor: pointer; min-height: 46px; padding: 10px 12px; font-size: 15px; font-weight: 600; color: #d7e4dc; background: var(--panel-2); border: 1px solid #415b4d; border-radius: 8px; }
+.incident-challenge button:hover { border-color: #9dc3ae; background: #23322a; }
+.incident-challenge .case-options button[aria-pressed=true] { border-color: var(--amber); color: var(--amber); background: #291f11; }
+.incident-challenge button[aria-current], .incident-challenge .case-options button[aria-pressed=true][data-correct=true] { border-color: var(--green); background: #193627; color: var(--green); }
+.case-picker, .case-panel dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.case-picker { margin: 28px 0 14px; }
+.case-picker span { color: #a4b9ae; font: 12px var(--font-mono); margin-right: 6px; }
+.case-panel { padding: clamp(16px, 4vw, 32px); background: linear-gradient(135deg, #121f19, #0d1411); border-radius: 14px; border: 1px solid #304539; }
+.case-meta, .case-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.case-meta { text-transform: uppercase; color: #a9beb2; font: 12px var(--font-mono); letter-spacing: .06em; }
+.case-meta span:first-child { color: var(--green); }
+.case-options { display: flex; gap: 10px; flex-wrap: wrap; }
+.case-options button { flex: 1 1 145px; }
+.case-options button[data-correct=true] { border-color: var(--green); color: var(--green); }
+.case-panel .case-answer { display: flex; padding-top: 20px; margin: 24px 0 14px; border-top: 1px solid var(--line); font-weight: 600; color: var(--ink); }
+.case-answer svg { color: var(--green); flex-shrink: 0; }
+.case-panel dl > div { background: #0a110e; padding: 14px 4px; border-radius: 8px; text-align: center; }
+.case-panel dt { font-size: 13px; color: #adc1b6; }
+.case-panel dd { font-size: clamp(17px, 3vw, 23px); font-weight: 650; }
+.case-panel summary { cursor: pointer; color: #d7e4dc; padding: 10px 0; }
+.case-panel pre { background: #080d0b; padding: 14px; border-radius: 8px; color: #c2efd6; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+.case-actions { margin-top: 20px; }
+.case-actions button { color: #0b1c12; background: var(--green); }
+.incident-challenge .challenge-note { color: #a0b4a9; font-size: 14px; margin-top: 20px; }
+@media (max-width: 560px) {
+  .case-picker, .case-panel dl { gap: 6px; }
+  .case-picker button { padding: 8px 3px; font-size: 13px; }
+  .case-picker span { display: block; margin: 0 0 4px; }
+  .case-options { flex-direction: column; }
+  .case-options button { flex: auto; }
+  .case-panel dt { line-height: 1.3; min-height: 2.6em; }
+  .case-panel dd { font-size: 15px; }
+  .case-meta { font-size: 11px; gap: 5px; letter-spacing: 0; }
+}

@@ -144,3 +144,20 @@ test("renders the production application", async () => {
   assert.match(html, /Guided WebMCP test/);
   assert.match(html, /Start guided demo/);
 });
+
+test("the incident challenge is directly reachable without a simulator binding", async () => {
+  const { default: worker } = await import("../dist/server/index.js");
+  const render = async (path) => {
+    const response = await worker.fetch(new Request(`http://localhost${path}`, { headers: { accept: "text/html" } }),
+      { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
+      { waitUntil() {}, passThroughOnException() {} });
+    assert.equal(response.status, 200);
+    return response.text();
+  };
+  assert.match(await render("/"), /href="\/challenge"/);
+  const challenge = await render("/challenge");
+  assert.match(challenge, /How many execution rows/);
+  assert.match(challenge, /Partial failure/);
+  assert.match(challenge, /Health check/);
+  assert.doesNotMatch(challenge, /Start guided demo/);
+});
