@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity, AlertTriangle, BookOpen, Bot, Check, CheckCircle2, ChevronDown, ChevronRight,
@@ -428,6 +429,7 @@ export default function Home() {
       <nav className="review-nav" aria-label="Review this demo">
         <a href="#no-setup-demo">Try the demo</a>
         <a className={staged && !approved && !executionAttempted ? "review-pending" : ""} href="#execution-control">{staged && !approved && !executionAttempted ? "Review staged change" : "Execution control"}</a>
+        <Link href="/challenge">Incident challenge</Link>
         <a href="#tool-receipts">Receipts</a>
         <a href="#decision-log">Decision log</a>
         <a href="#native-testing" onClick={openNativeGuide}>Use your own agent</a>
